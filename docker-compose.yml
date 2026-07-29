@@ -1,0 +1,51 @@
+version: "3.9"
+
+services:
+  mongo:
+    image: mongo:7
+    container_name: ai-hub-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ai-hub-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      # Model weights persist here -- you only download qwen2.5 ONCE,
+      # even across `docker-compose down` / `up` cycles.
+      - ollama_data:/root/.ollama
+
+  app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+
+    container_name: ai-hub-app
+
+    env_file:
+      - .env
+
+    environment:
+      - BACKEND_URL=http://localhost:8000
+
+    ports:
+      - "8000:8000"
+      - "8501:8501"
+
+    volumes:
+      - ./backend:/app/backend
+      - ./ui:/app/ui
+      - ./data:/app/data
+
+    depends_on:
+      - mongo
+      - ollama
+
+volumes:
+  mongo_data:
+  ollama_data:
+

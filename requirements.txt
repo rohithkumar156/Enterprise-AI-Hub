@@ -1,0 +1,32 @@
+# One file, one set of pinned versions -- this is what solves the
+# "version problem": FastAPI, Streamlit, and the RAG pipeline all install
+# into the SAME container, so there's never a mismatch between what the
+# backend and UI each think is installed.
+
+# --- API ---
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+python-multipart==0.0.9
+
+# --- UI ---
+streamlit==1.38.0
+requests==2.32.3
+
+# --- RAG pipeline ---
+pypdf==4.3.1
+langchain==0.3.0
+langchain-text-splitters==0.3.0
+sentence-transformers==3.0.1
+chromadb==0.5.5
+faiss-cpu==1.8.0
+# --- Metadata / chat history store ---
+pymongo==4.8.0
+
+# --- Config ---
+python-dotenv==1.0.1
+
+# --- OCR ---
+easyocr==1.7.1
+pdf2image==1.17.0
+pillow<11,>=7.1.0
+python-docx==1.1.2
